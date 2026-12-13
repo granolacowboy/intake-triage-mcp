@@ -21,7 +21,7 @@ This server splits the work accordingly:
 - **The client model (Claude) does the language work**: reading the inquiry, extracting names, dates, and facts, writing the actual email around a template.
 - **The server does the record work**: deterministic validation, fuzzy conflict screening with provenance, a fixed risk matrix, canonical follow-up templates, and an append-only log that **refuses** to record an intake whose conflicts status is `not-run` unless a named human explicitly overrides it.
 
-The server makes **no LLM calls and no network calls**. Same inputs, same outputs, every time. The published container also runs as an unprivileged `mcp` user rather than root.
+The server makes **no LLM calls and no network calls**. Same inputs, same outputs, every time. The container runs as an unprivileged `mcp` user rather than root.
 
 > **Engineering note:** [How I use AI agents to build deterministic systems without trusting the agents to be deterministic](https://granolacowboy.dev/writing/post-4-deterministic-ai) explains the broader verification pattern behind this project.
 
