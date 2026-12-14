@@ -6,6 +6,10 @@
 
 A small, deterministic [MCP](https://modelcontextprotocol.io) server for legal **intake triage**: practice-area lookup, conflict screening, matter validation, follow-up drafting, and triage logging, with a hard conflicts gate.
 
+**Result:** the server refuses to log an intake whose conflicts screen has not run, unless a named person records a rationale. 50 tests pass, including regression tests that try to get past that gate.
+
+**Write-up:** [deterministic legal intake safety proof](https://granolacowboy.dev/projects/intake-safety/), a walk-through with a fictional inquiry.
+
 **Start with the proof:** [end-to-end safety demo](docs/demo.md) · [evaluation evidence policy](docs/evidence/README.md) · [reusable MCP reference pattern](docs/reference-pattern.md) · [changelog](CHANGELOG.md)
 
 **Server name:** `intake_triage_mcp` · **Transport:** stdio · **Dependencies:** `mcp[cli]`, `pydantic` · **Sample data:** fictional, bundled
@@ -22,8 +26,6 @@ This server splits the work accordingly:
 - **The server does the record work**: deterministic validation, fuzzy conflict screening with provenance, a fixed risk matrix, canonical follow-up templates, and an append-only log that **refuses** to record an intake whose conflicts status is `not-run` unless a named human explicitly overrides it.
 
 The server makes **no LLM calls and no network calls**. Same inputs, same outputs, every time. The container runs as an unprivileged `mcp` user rather than root.
-
-> **Engineering note:** [How I use AI agents to build deterministic systems without trusting the agents to be deterministic](https://granolacowboy.dev/writing/post-4-deterministic-ai) explains the broader verification pattern behind this project.
 
 ## Design rationale
 
@@ -312,3 +314,7 @@ Reviewed evidence should record the exact model, suite hash, server revision, ha
 ## License
 
 [Apache-2.0](LICENSE), matching the claude-for-legal project whose conventions this server borrows.
+
+---
+
+<sub>Maintained by [Richard Berman](https://github.com/granolacowboy) / [MHSB Solutions](https://github.com/MHSBai). Evaluated with [intake-eval-harness](https://github.com/granolacowboy/intake-eval-harness).</sub>
